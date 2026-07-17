@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Madam Baby 💉🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush-50:#fff5f8;
+    --blush-100:#ffe4ec;
+    --pink-300:#ffb6c9;
+    --pink-400:#ff8fab;
+    --pink-500:#ff5c8a;
+    --pink-600:#e0416b;
+    --rose-deep:#c23163;
+    --cream:#fffaf7;
+    --ink:#5a2440;
+    --mint:#bdead9;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 20%, var(--blush-100) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, var(--pink-300) 0%, transparent 40%),
+      linear-gradient(160deg, var(--blush-50) 0%, var(--blush-100) 55%, #ffd7e4 100%);
+    font-family:'Quicksand', sans-serif;
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:36px 18px 60px;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* floating decorative crosses */
+  .decor-cross{
+    position:fixed;
+    color:var(--pink-300);
+    opacity:.5;
+    font-size:22px;
+    pointer-events:none;
+    animation:float 6s ease-in-out infinite;
+    z-index:0;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-18px) rotate(12deg);}
+  }
+
+  header{
+    text-align:center;
+    max-width:640px;
+    margin-bottom:8px;
+    z-index:1;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--pink-600);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:clamp(34px, 6vw, 56px);
+    color:var(--rose-deep);
+    margin:0 0 6px;
+    line-height:1.15;
+    text-shadow:0 2px 0 rgba(255,255,255,.6);
+  }
+  .subtext{
+    font-size:15px;
+    color:var(--ink);
+    opacity:.75;
+    margin:0 0 28px;
+  }
+
+  .stage{
+    display:flex;
+    gap:38px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:flex-start;
+    max-width:920px;
+    width:100%;
+    z-index:1;
+  }
+
+  .item-card{
+    background:linear-gradient(180deg, #fff 0%, var(--cream) 100%);
+    border-radius:28px;
+    padding:26px 22px 20px;
+    width:300px;
+    box-shadow:0 18px 40px -14px rgba(194,49,99,.35), 0 2px 0 rgba(255,255,255,.8) inset;
+    border:1px solid #ffe0ea;
+    text-align:center;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .item-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 26px 48px -14px rgba(194,49,99,.45);
+  }
+  .item-card .tap-hint{
+    font-size:12.5px;
+    color:var(--pink-600);
+    font-weight:600;
+    letter-spacing:.04em;
+    margin-top:14px;
+    opacity:.85;
+  }
+  .item-card svg{
+    width:100%;
+    height:190px;
+    cursor:pointer;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .item-card .label{
+    font-family:'Caveat', cursive;
+    font-size:24px;
+    color:var(--rose-deep);
+    font-weight:700;
+    margin-top:2px;
+  }
+
+  /* subtle pulse to invite clicking */
+  .pulse{
+    animation:pulse 2.6s ease-in-out infinite;
+    transform-origin:center;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.035);}
+  }
+
+  /* syringe decoration row */
+  .syringe-row{
+    display:flex;
+    gap:26px;
+    margin-top:6px;
+    justify-content:center;
+    z-index:1;
+    flex-wrap:wrap;
+  }
+  .syringe-row svg{
+    width:90px;
+    height:auto;
+    filter:drop-shadow(0 6px 10px rgba(194,49,99,.18));
+    animation:wiggle 4.5s ease-in-out infinite;
+  }
+  .syringe-row svg:nth-child(2){animation-delay:.6s;}
+  .syringe-row svg:nth-child(3){animation-delay:1.2s;}
+  @keyframes wiggle{
+    0%,100%{transform:rotate(-3deg);}
+    50%{transform:rotate(3deg);}
+  }
+
+  footer{
+    margin-top:36px;
+    font-family:'Caveat', cursive;
+    font-size:20px;
+    color:var(--pink-600);
+    opacity:.8;
+    text-align:center;
+    z-index:1;
+  }
+
+  /* Modal */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(90,36,64,.45);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:22px;
+  }
+  .overlay.show{display:flex;}
+  .modal{
+    background:linear-gradient(180deg, #fff 0%, var(--blush-50) 100%);
+    border-radius:26px;
+    max-width:440px;
+    width:100%;
+    padding:34px 28px 28px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 30px 60px -18px rgba(0,0,0,.35);
+    border:1px solid #ffd7e4;
+    animation:pop .35s cubic-bezier(.2,.9,.3,1.3);
+  }
+  @keyframes pop{
+    0%{transform:scale(.8); opacity:0;}
+    100%{transform:scale(1); opacity:1;}
+  }
+  .modal .icon{
+    font-size:38px;
+    margin-bottom:6px;
+    display:block;
+  }
+  .modal p{
+    font-family:'Caveat', cursive;
+    font-size:23px;
+    line-height:1.5;
+    color:var(--ink);
+    margin:10px 0 18px;
+    white-space:pre-line;
+  }
+  .modal .signature{
+    font-weight:700;
+    color:var(--rose-deep);
+  }
+  .modal button{
+    background:var(--pink-500);
+    color:#fff;
+    border:none;
+    padding:10px 26px;
+    border-radius:999px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    box-shadow:0 8px 18px -6px rgba(224,65,107,.6);
+    transition:background .2s ease, transform .15s ease;
+  }
+  .modal button:hover{
+    background:var(--rose-deep);
+    transform:translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">para kay madam baby</div>
+  <h1>Hi Madam Baby, I hope this one makes your day 💗</h1>
+  <p class="subtext">tap the flower, then tap the stethoscope — may laman ang dalawa para sa'yo</p>
+</header>
+
+<div class="stage">
+
+  <!-- FLOWER BOUQUET CARD -->
+  <div class="item-card">
+    <svg id="flowerBtn" class="pulse" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" aria-label="Tap the flower bouquet">
+      <!-- wrapping paper -->
+      <path d="M60 190 L120 90 L180 190 Z" fill="#ffd7e4" stroke="#ff9fb8" stroke-width="2"/>
+      <path d="M75 190 L120 105 L165 190 Z" fill="#fff0f5"/>
+      <!-- stems -->
+      <path d="M120 120 L112 185" stroke="#7bb98f" stroke-width="3" fill="none"/>
+      <path d="M120 120 L120 185" stroke="#8fcf9f" stroke-width="3" fill="none"/>
+      <path d="M120 120 L128 185" stroke="#7bb98f" stroke-width="3" fill="none"/>
+      <!-- leaves -->
+      <path d="M113 150 Q100 145 100 158 Q112 160 113 150 Z" fill="#8fcf9f"/>
+      <path d="M127 155 Q140 150 140 163 Q128 165 127 155 Z" fill="#8fcf9f"/>
+
+      <!-- flowers group -->
+      <g>
+        <!-- flower 1 -->
+        <g transform="translate(90,95)">
+          <circle cx="0" cy="-8" r="10" fill="#ff8fab"/>
+          <circle cx="-9" cy="4" r="10" fill="#ff8fab"/>
+          <circle cx="9" cy="4" r="10" fill="#ff8fab"/>
+          <circle cx="-6" cy="12" r="10" fill="#ffa6c1"/>
+          <circle cx="6" cy="12" r="10" fill="#ffa6c1"/>
+          <circle cx="0" cy="4" r="7" fill="#fff1c4"/>
+        </g>
+        <!-- flower 2 (center, bigger) -->
+        <g transform="translate(122,72)">
+          <circle cx="0" cy="-11" r="12" fill="#ff5c8a"/>
+          <circle cx="-11" cy="5" r="12" fill="#ff5c8a"/>
+          <circle cx="11" cy="5" r="12" fill="#ff5c8a"/>
+          <circle cx="-7" cy="15" r="12" fill="#ff7fa3"/>
+          <circle cx="7" cy="15" r="12" fill="#ff7fa3"/>
+          <circle cx="0" cy="5" r="8" fill="#fff1c4"/>
+        </g>
+        <!-- flower 3 -->
+        <g transform="translate(152,100)">
+          <circle cx="0" cy="-8" r="10" fill="#ffb6c9"/>
+          <circle cx="-9" cy="4" r="10" fill="#ffb6c9"/>
+          <circle cx="9" cy="4" r="10" fill="#ffb6c9"/>
+          <circle cx="-6" cy="12" r="10" fill="#ffc6d6"/>
+          <circle cx="6" cy="12" r="10" fill="#ffc6d6"/>
+          <circle cx="0" cy="4" r="7" fill="#fff1c4"/>
+        </g>
+        <!-- small filler flower -->
+        <g transform="translate(135,55)">
+          <circle cx="0" cy="0" r="6" fill="#ffd6e2"/>
+          <circle cx="0" cy="0" r="3" fill="#fff1c4"/>
+        </g>
+      </g>
+
+      <!-- ribbon -->
+      <path d="M105 178 Q120 168 135 178" stroke="#e0416b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="label">the flower 🌸</div>
+    <div class="tap-hint">tap me, baby</div>
+  </div>
+
+  <!-- STETHOSCOPE CARD -->
+  <div class="item-card">
+    <svg id="stethoBtn" class="pulse" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" aria-label="Tap the stethoscope">
+      <!-- earpieces -->
+      <circle cx="70" cy="30" r="10" fill="#ff8fab" stroke="#e0416b" stroke-width="2"/>
+      <circle cx="70" cy="30" r="4" fill="#fff"/>
+      <circle cx="130" cy="22" r="10" fill="#ff8fab" stroke="#e0416b" stroke-width="2"/>
+      <circle cx="130" cy="22" r="4" fill="#fff"/>
+      <!-- tubes from ears down to Y -->
+      <path d="M70 40 Q60 70 90 90" stroke="#ff5c8a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M130 32 Q140 65 100 90" stroke="#ff5c8a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- main tube down to chestpiece -->
+      <path d="M96 92 Q96 130 96 145" stroke="#ff5c8a" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- chestpiece -->
+      <circle cx="96" cy="168" r="26" fill="#ffb6c9" stroke="#e0416b" stroke-width="3"/>
+      <circle cx="96" cy="168" r="15" fill="#ffd6e2"/>
+      <circle cx="96" cy="168" r="6" fill="#fff0f5"/>
+      <!-- little heart floating near chestpiece to hint at heartbeat -->
+      <path d="M150 150 c-4-6-13-3-13 4 c0 7 13 15 13 15 s13-8 13-15 c0-7-9-10-13-4z" fill="#ff5c8a" opacity="0.85"/>
+    </svg>
+    <div class="label">the stethoscope 🩺</div>
+    <div class="tap-hint">tap for good luck</div>
+  </div>
+
+</div>
+
+<div class="syringe-row" aria-hidden="true">
+  <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+    <rect x="44" y="0" width="12" height="18" rx="2" fill="#ff8fab"/>
+    <rect x="30" y="16" width="40" height="10" rx="2" fill="#ffb6c9"/>
+    <rect x="38" y="24" width="24" height="90" rx="4" fill="#fff0f5" stroke="#ff8fab" stroke-width="2"/>
+    <rect x="42" y="35" width="16" height="55" fill="#ffd6e2"/>
+    <line x1="38" y1="45" x2="46" y2="45" stroke="#ff5c8a" stroke-width="2"/>
+    <line x1="38" y1="60" x2="46" y2="60" stroke="#ff5c8a" stroke-width="2"/>
+    <line x1="38" y1="75" x2="46" y2="75" stroke="#ff5c8a" stroke-width="2"/>
+    <rect x="47" y="114" width="6" height="30" fill="#ff8fab"/>
+    <path d="M50 144 L44 175 L56 175 Z" fill="#ffb6c9"/>
+  </svg>
+  <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+    <rect x="44" y="0" width="12" height="18" rx="2" fill="#ff5c8a"/>
+    <rect x="30" y="16" width="40" height="10" rx="2" fill="#ff8fab"/>
+    <rect x="38" y="24" width="24" height="90" rx="4" fill="#fff0f5" stroke="#ff5c8a" stroke-width="2"/>
+    <rect x="42" y="30" width="16" height="60" fill="#ffc6d6"/>
+    <line x1="38" y1="45" x2="46" y2="45" stroke="#e0416b" stroke-width="2"/>
+    <line x1="38" y1="60" x2="46" y2="60" stroke="#e0416b" stroke-width="2"/>
+    <line x1="38" y1="75" x2="46" y2="75" stroke="#e0416b" stroke-width="2"/>
+    <rect x="47" y="114" width="6" height="30" fill="#ff5c8a"/>
+    <path d="M50 144 L44 175 L56 175 Z" fill="#ff8fab"/>
+  </svg>
+  <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+    <rect x="44" y="0" width="12" height="18" rx="2" fill="#ffb6c9"/>
+    <rect x="30" y="16" width="40" height="10" rx="2" fill="#ffd6e2"/>
+    <rect x="38" y="24" width="24" height="90" rx="4" fill="#fff0f5" stroke="#ffb6c9" stroke-width="2"/>
+    <rect x="42" y="40" width="16" height="50" fill="#ffe4ec"/>
+    <line x1="38" y1="45" x2="46" y2="45" stroke="#ff5c8a" stroke-width="2"/>
+    <line x1="38" y1="60" x2="46" y2="60" stroke="#ff5c8a" stroke-width="2"/>
+    <line x1="38" y1="75" x2="46" y2="75" stroke="#ff5c8a" stroke-width="2"/>
+    <rect x="47" y="114" width="6" height="30" fill="#ffb6c9"/>
+    <path d="M50 144 L44 175 L56 175 Z" fill="#ffd6e2"/>
+  </svg>
+</div>
+
+<footer>with love, always in your corner 💗</footer>
+
+<!-- Modal for flower -->
+<div class="overlay" id="flowerOverlay">
+  <div class="modal">
+    <span class="icon">🌸</span>
+    <p>sorry baby ko, wag na ikaw mainis po saaakin huhu
+miss ko na masyado ikaw and i hope maganda ang morning mo because of this one,
+<span class="signature">mahal na mahal kita 💗</span></p>
+    <button onclick="closeOverlay('flowerOverlay')">okay na po 🥺💗</button>
+  </div>
+</div>
+
+<!-- Modal for stethoscope -->
+<div class="overlay" id="stethoOverlay">
+  <div class="modal">
+    <span class="icon">🩺</span>
+    <p>Goodluck sa Return Demonstration mo, ace it Madam Baby —
+i believe in you and don't let everyone ruin your day.
+Goodluck, future Doctor.
+<span class="signature">Doctor Farah A. Omar RN MD!!! 🎓💗</span></p>
+    <button onclick="closeOverlay('stethoOverlay')">kaya ko yan 💪💗</button>
+  </div>
+</div>
+
+<script>
+  function openOverlay(id){
+    document.getElementById(id).classList.add('show');
+  }
+  function closeOverlay(id){
+    document.getElementById(id).classList.remove('show');
+  }
+  document.getElementById('flowerBtn').addEventListener('click', function(){
+    openOverlay('flowerOverlay');
+  });
+  document.getElementById('stethoBtn').addEventListener('click', function(){
+    openOverlay('stethoOverlay');
+  });
+  // close on backdrop click
+  document.querySelectorAll('.overlay').forEach(function(ov){
+    ov.addEventListener('click', function(e){
+      if(e.target === ov) ov.classList.remove('show');
+    });
+  });
+
+  // scatter a few floating crosses in the background
+  const crossSymbols = ['✚','✚','✚'];
+  const positions = [
+    {top:'8%', left:'6%'}, {top:'70%', left:'4%'}, {top:'20%', left:'92%'},
+    {top:'60%', left:'90%'}, {top:'85%', left:'50%'}
+  ];
+  positions.forEach(function(pos, i){
+    const el = document.createElement('div');
+    el.className = 'decor-cross';
+    el.textContent = '✚';
+    el.style.top = pos.top;
+    el.style.left = pos.left;
+    el.style.animationDelay = (i * 0.7) + 's';
+    document.body.appendChild(el);
+  });
+</script>
+
+</body>
+</html>
